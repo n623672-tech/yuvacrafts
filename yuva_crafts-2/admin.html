@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUVA RETURN GIFTS & CRAFTS | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.0">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div>📞 <span id="topPhone">+91 9910644899</span> | ✉️ <span id="topEmail">support@yuvareturngifts.com</span></div>
+    <div>
+      <a href="index.html">View Store</a>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="admin.html" class="logo">YUVA RETURN GIFTS <span style="font-size: 1rem; color: var(--text-secondary)">ADMIN</span></a>
+    <div class="header-icons">
+      <a href="index.html">🛒 Storefront</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; width: 100%; padding: 2rem;">
+    <!-- Login Section -->
+    <div id="loginContent" style="max-width: 400px; margin: 4rem auto; background: var(--surface-color); padding: 3rem; border-radius: var(--radius); border: 1px solid var(--glass-border); box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+      <h2 class="serif-title" style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Admin Access</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="gold-btn" style="width: 100%; margin-top: 1rem;">Authenticate</button>
+      </form>
+    </div>
+
+    <!-- Admin Content -->
+    <div id="adminContent" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <h2 class="section-title" style="margin-bottom: 0;">Dashboard</h2>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-secondary); width: auto; border: 1px solid var(--border-color);">Logout</button>
+      </div>
+      
+      <div class="admin-layout" style="padding: 0;">
+        
+        <!-- Sidebar -->
+        <div>
+          <div class="glass-panel" style="padding: 2rem; border-radius: var(--radius); margin-bottom: 2rem;">
+            <h3 class="serif-title" style="margin-bottom: 1.5rem; color: var(--text-primary);">Add New Gift</h3>
+            <form id="addGiftForm">
+              <div class="form-group">
+                <label>Gift Name</label>
+                <input type="text" id="giftName" required>
+              </div>
+              <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="giftPrice" required min="0" step="0.01">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="giftCategory" required style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; width: 100%;">
+                  <option value="For Him">For Him</option>
+                  <option value="For Her">For Her</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Corporate Events">Corporate Events</option>
+                  <option value="Personalized">Personalized</option>
+                  <option value="Festivals">Festivals</option>
+                  <option value="Uncategorized">Uncategorized</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea id="giftDesc" required rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Product Image</label>
+                <input type="file" id="giftImageFile" accept="image/*" required style="padding: 0.5rem;">
+                <small style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 5px; display: block;">Upload high-res images (jpg, png, webp)</small>
+              </div>
+              <button type="submit" class="gold-btn">Add Product</button>
+            </form>
+          </div>
+
+          <div class="glass-panel" style="padding: 2rem; border-radius: var(--radius);">
+            <h3 class="serif-title" style="margin-bottom: 1.5rem; color: var(--text-primary);">Site Settings</h3>
+            <form id="settingsForm">
+              <div class="form-group">
+                <label>Contact Phone</label>
+                <input type="text" id="setPhone">
+              </div>
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" id="setEmail">
+              </div>
+              <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="url" id="setInsta">
+              </div>
+              <div class="form-group">
+                <label>Facebook URL</label>
+                <input type="url" id="setFb">
+              </div>
+              <div style="margin-top: 2rem; margin-bottom: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Razorpay Integration</h4>
+                <small style="color: var(--text-secondary); display: block; margin-bottom: 1rem;">Enter your Razorpay keys to enable real payments. Leave blank to use Mock mode.</small>
+              </div>
+              <div class="form-group">
+                <label>Razorpay Key ID</label>
+                <input type="text" id="setRazorKey" placeholder="rzp_live_XXXX">
+              </div>
+              <div class="form-group">
+                <label>Razorpay Key Secret</label>
+                <input type="password" id="setRazorSecret" placeholder="Your secret key">
+              </div>
+              <button type="submit" class="gold-btn">Save Settings</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div>
+          <div class="glass-panel" style="padding: 2rem; border-radius: var(--radius); margin-bottom: 2rem; overflow-x: auto;">
+            <h3 class="serif-title" style="margin-bottom: 1.5rem; color: var(--text-primary);">Recent Orders</h3>
+            <div id="noOrdersMsg" style="color: var(--text-secondary); display: none;">No orders yet.</div>
+            <table id="ordersTable" style="display: none; width: 100%;">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Item</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersContainer">
+                <!-- Orders injected here -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="glass-panel" style="padding: 2rem; border-radius: var(--radius); overflow-x: auto;">
+            <h3 class="serif-title" style="margin-bottom: 1.5rem; color: var(--text-primary);">Manage Inventory</h3>
+            <table style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryContainer">
+                <!-- Inventory injected here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toastMessage">Action successful</div>
+  <script src="script.js?v=2.3"></script>
+</body>
+</html>

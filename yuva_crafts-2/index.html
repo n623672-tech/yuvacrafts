@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUVA RETURN GIFTS & CRAFTS | Premium Luxury Gifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.0">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div>📞 <span id="topPhone" class="site-phone">+91 9910644899</span> | ✉️ <span id="topEmail" class="site-email">support@yuvareturngifts.com</span></div>
+    <div>
+      <a href="#" onclick="openModal('trackOrderModal'); return false;">Track Order</a>
+      <a href="admin.html" id="adminLink" style="display: none;">Admin Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">YUVA RETURN GIFTS</a>
+    
+    <div class="search-bar">
+      <input type="text" placeholder="Search for luxury gifts, occasions...">
+      <button>Search</button>
+    </div>
+    
+    <div class="header-icons">
+      <a href="#" onclick="handleAuthClick(); return false;" id="accountBtn">👤 Account</a>
+      <a href="#" onclick="openModal('wishlistModal'); return false;">❤️ Wishlist <span id="wishlistCount">(0)</span></a>
+    </div>
+  </header>
+
+  <!-- Secondary Category Nav -->
+  <div class="category-nav">
+    <a href="#" onclick="fetchAndRenderProducts('All'); return false;">All Gifts</a>
+    <a href="#" onclick="fetchAndRenderProducts('Anniversary'); return false;">Anniversary</a>
+    <a href="#" onclick="fetchAndRenderProducts('Birthday'); return false;">Birthday</a>
+    <a href="#" onclick="fetchAndRenderProducts('Corporate Events'); return false;">Corporate Events</a>
+    <a href="#" onclick="fetchAndRenderProducts('Festivals'); return false;">Festivals</a>
+    <a href="#" onclick="fetchAndRenderProducts('Personalized'); return false;">Personalized</a>
+  </div>
+
+  <!-- Hero Slider -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" style="background-image: url('static/images/hero_1.jpg');">
+      <div class="hero-content glass-panel">
+        <h2 class="serif-title">Premium Return Gifts</h2>
+        <p>Make every occasion memorable with our exclusive handcrafted luxury collection.</p>
+        <button class="gold-btn" style="margin-top: 1.5rem; width: auto;" onclick="document.getElementById('giftsContainer').scrollIntoView({behavior: 'smooth'})">Shop The Collection</button>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('static/images/hero_2.jpg');">
+      <div class="hero-content glass-panel">
+        <h2 class="serif-title">Personalized Elegance</h2>
+        <p>Discover unique, bespoke gifts curated specifically for your loved ones.</p>
+        <button class="gold-btn" style="margin-top: 1.5rem; width: auto;" onclick="document.getElementById('giftsContainer').scrollIntoView({behavior: 'smooth'})">Explore Now</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Shop by Category -->
+    <section class="category-circles">
+      <h2 class="section-title serif-title">Shop By Category</h2>
+      <div class="circles-grid">
+        <div class="circle-item" onclick="fetchAndRenderProducts('For Him')" style="cursor: pointer;">
+          <img src="static/images/cat_him.jpg" alt="For Him" class="circle-img">
+          <span>For Him</span>
+        </div>
+        <div class="circle-item" onclick="fetchAndRenderProducts('For Her')" style="cursor: pointer;">
+          <img src="static/images/cat_her.jpg" alt="For Her" class="circle-img">
+          <span>For Her</span>
+        </div>
+        <div class="circle-item" onclick="fetchAndRenderProducts('Anniversary')" style="cursor: pointer;">
+          <img src="static/images/cat_anniversary.jpg" alt="Anniversary" class="circle-img">
+          <span>Anniversary</span>
+        </div>
+        <div class="circle-item" onclick="fetchAndRenderProducts('Birthday')" style="cursor: pointer;">
+          <img src="static/images/cat_birthday.jpg" alt="Birthday" class="circle-img">
+          <span>Birthday</span>
+        </div>
+        <div class="circle-item" onclick="fetchAndRenderProducts('Corporate Events')" style="cursor: pointer;">
+          <img src="static/images/cat_corporate.jpg" alt="Return Gifts" class="circle-img">
+          <span>Corporate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Gifts -->
+    <section class="products-section">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+        <h2 class="section-title serif-title" style="margin-bottom: 0;">Featured Collection</h2>
+      </div>
+      
+      <!-- Gift Grid -->
+      <div class="gifts-grid" id="giftsContainer">
+        <!-- Products will be injected here via JavaScript -->
+        <div style="text-align: center; grid-column: 1/-1; padding: 3rem; color: var(--text-secondary);">Loading luxury collection...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <p>Yuva Return Gifts & Crafts brings you the finest selection of premium, handcrafted return gifts for your most cherished occasions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('trackOrderModal'); return false;">Track Your Order</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#" onclick="openModal('contactModal'); return false;">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#" id="footInsta" class="site-insta">Instagram</a>
+          <a href="#" id="footFb" class="site-fb">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Yuva Return Gifts & Crafts. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="serif-title" style="font-size: 1.5rem; color: var(--primary-color);">Complete Your Order</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="checkoutProductDetails" style="margin-bottom: 2rem; padding: 1.5rem; background: var(--glass-bg); border-radius: 8px; border: 1px solid var(--border-color);">
+          <!-- Selected product injected here -->
+        </div>
+
+        <form id="checkoutForm">
+          <input type="hidden" id="checkoutProductId">
+          
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" required placeholder="Enter your full name">
+          </div>
+          
+          <div class="form-group">
+            <label>Shipping Address</label>
+            <textarea id="custAddress" required rows="3" placeholder="Enter complete shipping address"></textarea>
+          </div>
+          
+          <div style="margin-top: 2rem;">
+            <label style="margin-bottom: 1rem; font-size: 1rem;">Payment Method</label>
+            <div class="payment-methods">
+              <div class="payment-method active" data-method="online" onclick="selectPayment('online')">
+                Credit/Debit/UPI<br><small style="font-size: 0.8rem;">(Powered by Razorpay)</small>
+              </div>
+              <div class="payment-method" data-method="cod" onclick="selectPayment('cod')">
+                Cash on Delivery<br><small style="font-size: 0.8rem;">(Pay when delivered)</small>
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" id="payButton" class="gold-btn" style="margin-top: 1.5rem; font-size: 1.1rem; letter-spacing: 2px;">Proceed to Pay</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-overlay" id="trackOrderModal">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 class="serif-title" style="color: var(--primary-color);">Track Order</h3>
+        <button class="close-btn" onclick="closeModal('trackOrderModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="trackOrderForm">
+          <div class="form-group">
+            <label>Order ID</label>
+            <input type="text" id="trackOrderId" required placeholder="e.g. ORD-123">
+          </div>
+          <button type="submit" class="gold-btn">Track</button>
+        </form>
+        <div id="trackResult" style="margin-top: 1.5rem; display: none; padding: 1rem; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: var(--radius);">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="serif-title" style="color: var(--primary-color);">Your Wishlist</h3>
+        <button class="close-btn" onclick="closeModal('wishlistModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="wishlistContainer" style="display: grid; gap: 1rem;">
+          <!-- Wishlist items injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login/Register) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 class="serif-title" style="color: var(--primary-color);" id="authTitle">Customer Login</h3>
+        <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="authForm">
+          <input type="hidden" id="authMode" value="login">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="authEmail" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="authPhone" required>
+          </div>
+          <button type="submit" class="gold-btn" id="authSubmitBtn">Login</button>
+          
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="#" id="authToggleBtn" style="color: var(--text-secondary); text-decoration: underline;" onclick="toggleAuthMode()">Create an account instead</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Account Modal -->
+  <div class="modal-overlay" id="myAccountModal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="serif-title" style="color: var(--primary-color);">My Account</h3>
+        <button class="close-btn" onclick="closeModal('myAccountModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+          <h4 class="serif-title">Order History</h4>
+          <button onclick="logoutCustomer()" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.5rem 1rem; width: auto;">Logout</button>
+        </div>
+        <div id="myOrdersContainer" style="display: grid; gap: 1rem; max-height: 400px; overflow-y: auto;">
+          <!-- Customer orders injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Us Modal -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="serif-title" style="color: var(--primary-color);">Contact Customer Service</h3>
+        <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 2rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">We are here to help you! Reach out to us via phone or email.</p>
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="color: #fff; margin-bottom: 0.5rem;">📞 Phone</h4>
+          <a href="#" class="site-phone" style="color: var(--primary-color); font-size: 1.2rem; text-decoration: none;">Not Provided</a>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="color: #fff; margin-bottom: 0.5rem;">✉️ Email</h4>
+          <a href="#" class="site-email" style="color: var(--primary-color); font-size: 1.2rem; text-decoration: none;">Not Provided</a>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="color: #fff; margin-bottom: 0.5rem;">📱 Socials</h4>
+          <a href="#" class="site-insta" style="color: var(--primary-color); text-decoration: none; margin-right: 1rem;" target="_blank">Instagram</a>
+          <a href="#" class="site-fb" style="color: var(--primary-color); text-decoration: none;" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMessage">Action successful!</div>
+
+  <script src="script.js?v=2.3"></script>
+  <script>
+    // Simple Hero Slider Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.hero-slide');
+      let currentSlide = 0;
+      
+      setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }, 6000);
+    });
+  </script>
+</body>
+</html>
